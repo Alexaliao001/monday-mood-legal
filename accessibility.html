@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#160b05" />
+  <title>Monday Mood — Accessibility</title>
+  <meta name="description" content="Accessibility support and known limitations in the Monday Mood iOS app." />
+  <style>
+    :root { color-scheme: dark; --ink:#fff6e8; --muted:#c9b8a3; --accent:#ffd77d; --room:#160b05; --line:rgba(255,216,152,.18); }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:var(--room); line-height:1.6; }
+    main { width:min(44rem,calc(100% - 2rem)); margin:0 auto; padding:3rem 0 5rem; }
+    h1 { margin:.3rem 0 1rem; font-family:"Iowan Old Style",Georgia,serif; font-size:clamp(2.5rem,8vw,4.5rem); line-height:1; }
+    h2 { margin:2.2rem 0 .5rem; color:var(--accent); font-size:1.15rem; }
+    p,li { color:var(--muted); }
+    .meta { margin:0; color:#957e67; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; }
+    a { color:var(--accent); text-underline-offset:.2em; }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+    li + li { margin-top:.55rem; }
+    .back { display:inline-flex; min-height:44px; align-items:center; margin-bottom:2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./">← Monday Mood</a>
+    <p class="meta">Last reviewed 28 August 2026</p>
+    <h1>Accessibility</h1>
+    <p>Monday Mood is designed to make its ten-second daily ritual usable without relying on sound, color, or elaborate motion.</p>
+
+    <h2>Supported</h2>
+    <ul>
+      <li><strong>VoiceOver:</strong> the daily coin, result, sharing controls, navigation, settings, history, and purchase actions have spoken labels.</li>
+      <li><strong>Reduce Motion:</strong> the app removes or shortens decorative drift, coin, reel, particle, shake, and counting animations while keeping the result available immediately.</li>
+      <li><strong>Dark interface:</strong> the default copper, Midnight, and Neon themes use a dark interface. Paper is an optional light theme.</li>
+      <li><strong>Not color alone:</strong> each mood uses a written name and symbol in addition to color.</li>
+      <li><strong>Sound is optional:</strong> sound can be disabled in Settings and respects the hardware silent switch. Haptics and visible state changes remain available.</li>
+    </ul>
+
+    <h2>Known limitation</h2>
+    <p>Some decorative and display typography does not yet meet Apple’s 200% Larger Text declaration criteria. Essential actions remain labeled, but we do not currently claim the Larger Text nutrition label.</p>
+
+    <h2>Feedback</h2>
+    <p>If a common task does not work with your access needs, email <a href="mailto:alexliao830@gmail.com">alexliao830@gmail.com</a>. Please include the device model, iOS version, and the screen you were using; no personal mood data is needed.</p>
+
+    <p><a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms of Use</a></p>
+  </main>
+</body>
+</html>
