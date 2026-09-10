@@ -3,30 +3,216 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Monday Mood</title>
-  <meta name="description" content="Monday Mood is a tiny daily office-mood ritual. One draw a day. Share card stays free." />
+  <title>Monday Mood — Tiny daily office-weather ritual</title>
+  <meta name="description" content="Monday Mood is a tiny daily office-weather ritual for iOS. One draw a day. Peak, Clear, Steady, Foggy, or Rough. Same phone, same day, same answer. Free with optional Lifetime unlock." />
+  <meta property="og:title" content="Monday Mood" />
+  <meta property="og:description" content="A tiny daily office-weather ritual. One draw a day. No account. Offline. Widget." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alexaliao001.github.io/monday-mood-legal/" />
   <style>
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: #0A0503; color: #f3e6d4; line-height: 1.55; }
-    main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-    h1 { font-size: 1.8rem; margin: 0 0 .4rem; }
-    p { color: rgba(243,230,212,.82); }
-    a { color: #ffc864; }
-    .kicker { letter-spacing: .18em; text-transform: uppercase; font-size: .7rem; color: rgba(255,200,100,.55); }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #0A0503;
+      color: #f3e6d4;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #ffc864; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+    .kicker {
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-size: .7rem;
+      color: rgba(255,200,100,.55);
+      margin: 0 0 .75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      letter-spacing: -.02em;
+    }
+
+    .lead {
+      font-size: 1.125rem;
+      color: rgba(243,230,212,.88);
+      margin: 0 0 1.75rem;
+      max-width: 34rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .app-store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      background: #fff;
+      color: #000;
+      padding: .6rem 1.1rem .6rem .85rem;
+      border-radius: .65rem;
+      font-size: .95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+      box-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .app-store-btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(0,0,0,.45);
+    }
+    .app-store-btn svg { flex-shrink: 0; }
+
+    .price-note {
+      font-size: .9rem;
+      color: rgba(243,230,212,.65);
+      margin: 0;
+    }
+    .price-note strong { color: #ffc864; font-weight: 600; }
+
+    section { margin-top: 2.75rem; }
+
+    h2 {
+      font-size: .75rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,200,100,.55);
+      margin: 0 0 1rem;
+      font-weight: 600;
+    }
+
+    .moods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .moods li {
+      padding: .45rem .85rem;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .mood-peak   { background: rgba(255,180,60,.15);  color: #ffc864; }
+    .mood-clear  { background: rgba(120,200,255,.12); color: #8fd4ff; }
+    .mood-steady { background: rgba(160,220,140,.12); color: #b8e6a0; }
+    .mood-foggy  { background: rgba(180,170,200,.12); color: #c4b8d8; }
+    .mood-rough  { background: rgba(255,120,100,.12); color: #ff9a8a; }
+
+    .features {
+      display: grid;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .features li {
+      padding: 1rem 1.1rem;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,200,100,.08);
+      border-radius: .75rem;
+      font-size: .95rem;
+      color: rgba(243,230,212,.82);
+    }
+    .features strong { display: block; color: #f3e6d4; margin-bottom: .2rem; }
+
+    .pricing {
+      padding: 1.25rem 1.35rem;
+      background: rgba(255,200,100,.06);
+      border: 1px solid rgba(255,200,100,.14);
+      border-radius: .85rem;
+    }
+    .pricing p { margin: 0 0 .65rem; color: rgba(243,230,212,.82); font-size: .95rem; }
+    .pricing p:last-child { margin-bottom: 0; }
+
+    .disclaimer {
+      font-size: .85rem;
+      color: rgba(243,230,212,.5);
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding-top: 2rem;
+      margin-top: 2.75rem;
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: .85rem;
+      color: rgba(243,230,212,.45);
+    }
+    footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .5rem; }
   </style>
 </head>
 <body>
-  <main>
+  <div class="wrap">
     <p class="kicker">Fortune Insight, LLC</p>
     <h1>Monday Mood</h1>
-    <p>A tiny daily ritual for office weather. Open the iOS app once a day, tap the coin, and get today’s mood. Same device, same day, same answer.</p>
-    <p>The daily draw and share card stay free. Optional Lifetime unlocks history and premium themes. No account. No subscription. Entertainment only.</p>
-    <p>
-      <a href="https://apps.apple.com/app/id6795538902">App Store</a> ·
-      <a href="./privacy.html">Privacy</a> ·
-      <a href="./terms.html">Terms</a> ·
-      <a href="mailto:alexliao830@gmail.com">Support</a>
-    </p>
-  </main>
+    <p class="lead">A tiny daily office-weather ritual. Open the app once a day, tap the coin, and see today&rsquo;s mood. Same phone, same day, same answer.</p>
+
+    <div class="cta-row">
+      <a class="app-store-btn" href="https://apps.apple.com/us/app/monday-mood/id6795538902" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+        Download on the App Store
+      </a>
+      <p class="price-note"><strong>Free</strong> download &middot; Lifetime <strong>$4.99</strong> one-time (US)</p>
+    </div>
+
+    <section aria-labelledby="moods-heading">
+      <h2 id="moods-heading">Today&rsquo;s office weather</h2>
+      <ul class="moods">
+        <li class="mood-peak">Peak</li>
+        <li class="mood-clear">Clear</li>
+        <li class="mood-steady">Steady</li>
+        <li class="mood-foggy">Foggy</li>
+        <li class="mood-rough">Rough</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="features-heading">
+      <h2 id="features-heading">How it works</h2>
+      <ul class="features">
+        <li><strong>One draw a day</strong> A single daily ritual — no endless scrolling, no streak pressure.</li>
+        <li><strong>Same phone, same day, same answer</strong> Your mood stays consistent all day on your device.</li>
+        <li><strong>No account</strong> Nothing to sign up for. Your data stays on your phone.</li>
+        <li><strong>Offline</strong> Works without a network connection.</li>
+        <li><strong>Widget</strong> Glance at today&rsquo;s mood from your Home Screen.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="pricing-heading">
+      <h2 id="pricing-heading">Pricing</h2>
+      <div class="pricing">
+        <p>The daily draw, share card, widget, and local reminder stay <strong>free</strong>.</p>
+        <p>Optional <strong>Lifetime unlock — $4.99</strong> (US) is a one-time purchase. No subscription. No auto-renewal. Unlocks full mood history and premium card themes.</p>
+      </div>
+    </section>
+
+    <p class="disclaimer">Monday Mood is entertainment only. It is not therapy, not fortune-telling, and not a mood tracker.</p>
+
+    <footer>
+      <p>&copy; Fortune Insight, LLC</p>
+      <nav aria-label="Legal">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+      </nav>
+    </footer>
+  </div>
 </body>
 </html>
